@@ -1,7 +1,15 @@
 from django.contrib import admin
-from .models import Barchasi
+from .models import Student, Teacher, Subject
 
-@admin.register(Barchasi)
-class BarchasiAdmin(admin.ModelAdmin):
-    list_display = ('ism', 'gapir','gap','salom','q','w','e','r','t','y','u','i','o','a','s')
+@admin.register(Student)
+class StudentAdmin(admin.ModelAdmin):
+    list_display = ('first_name', 'last_name', 'age')
+
+@admin.register(Teacher)
+class TeacherAdmin(admin.ModelAdmin):
+    list_display = ('first_name', 'last_name', 'sertifikat')
+
+@admin.register(Subject)
+class SubjectAdmin(admin.ModelAdmin):
+    list_display = ('subject', 'teacher', 'student')
 
