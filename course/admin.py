@@ -7,6 +7,12 @@ def new_yosh(modeladmin, request, queryset):
 def new_ism(modeladmin, request, queryset):
     queryset.update(first_name='akobir')
 
+def seftikat(modeladmin, request, queryset):
+    queryset.update(sertifikat=True)
+
+def off(modeladmin, request, queryset):
+    queryset.update(sertifikat=False)
+
 @admin.register(Student)
 class StudentAdmin(admin.ModelAdmin):
     list_display = ('first_name', 'last_name', 'age', )
@@ -22,7 +28,7 @@ class TeacherAdmin(admin.ModelAdmin):
     list_display = ('first_name', 'last_name', 'sertifikat')
     list_filter = ('last_name', 'first_name', 'sertifikat',)
     search_fields = ('first_name', 'last_name','sertifikat')
-    actions = (new_yosh,new_ism)
+    actions = (new_yosh,new_ism,seftikat,off)
 
 @admin.register(Subject)
 class SubjectAdmin(admin.ModelAdmin):
