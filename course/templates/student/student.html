@@ -1,0 +1,20 @@
+{% extends 'base.html' %}
+{% block title %}
+        Student
+{% endblock %}
+
+{% block content %}
+<h1>
+    Barcha studentlar ro'yxati:
+</h1>
+<ol>
+    {% for student in student %}
+    <li>
+        {{ student.first_name }}
+        {{ student.last+_name }}
+        {{ student. age}}
+    </li>
+    {% endfor %}
+</ol>
+
+{% endblock %}

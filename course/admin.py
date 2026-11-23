@@ -1,4 +1,6 @@
 from django.contrib import admin
+from import_export.admin import ImportExportModelAdmin
+
 from .models import Student, Teacher, Subject
 
 def new_yosh(modeladmin, request, queryset):
@@ -14,7 +16,7 @@ def off(modeladmin, request, queryset):
     queryset.update(sertifikat=False)
 
 @admin.register(Student)
-class StudentAdmin(admin.ModelAdmin):
+class StudentAdmin(ImportExportModelAdmin):
     list_display = ('first_name', 'last_name', 'age', )
     # list_display_links = ('last_name', 'first_name', 'age')
     # readonly_fields = ('age',)
@@ -24,13 +26,13 @@ class StudentAdmin(admin.ModelAdmin):
     actions = (new_yosh,new_ism)
 
 @admin.register(Teacher)
-class TeacherAdmin(admin.ModelAdmin):
+class TeacherAdmin(ImportExportModelAdmin):
     list_display = ('first_name', 'last_name', 'sertifikat')
     list_filter = ('last_name', 'first_name', 'sertifikat',)
     search_fields = ('first_name', 'last_name','sertifikat')
     actions = (new_yosh,new_ism,seftikat,off)
 
 @admin.register(Subject)
-class SubjectAdmin(admin.ModelAdmin):
+class SubjectAdmin(ImportExportModelAdmin):
     list_display = ('subject', 'teacher', 'student')
     autocomplete_fields = ('student',)
