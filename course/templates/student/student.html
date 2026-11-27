@@ -1,67 +1,30 @@
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
+{% extends 'base.html' %}
+{% block title %}
+    Student
+{% endblock %}
+
+{% block content %}
+<h1>
+    Barcha studentlar ro'yxati
+</h1>
+<form>
+    <input type="search" name="search" value="{{ search }}">
+    <button>
+        search
+    </button>
+</form>
+<ol>
+    {% for student in students %}
+        <li>
+            {{ student.first_name }}
+            {{ student.last_name }}
+            {{ student.age}}
+        </li>
+    {% empty %}
+    <h1>
+        ma'lumotlar topilmadi
+    </h1>
+    {% endfor %}
+</ol>
+
+{% endblock %}
