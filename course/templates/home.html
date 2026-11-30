@@ -1,20 +1,34 @@
 {% extends 'base.html' %}
 {% block title %}
-    Student
+    Home
 {% endblock %}
 
 {% block content %}
 <h1>
-    Barcha studentlar ro'yxati:
+    Barkamol hususiy Universitetiga xush kelibsiz!
 </h1>
-<ol>
-    {% for student in students %}
-        <li>
-            {{ student.first_name }}
-            {{ student.last_name }}
-            {{ student.age }}
-        </li>
-    {% endfor %}
-</ol>
+<h1>
+    studentlar ro'yxati:
+</h1>
+    <a href="{% url 'students' %}">students</a>
+
+<h1>
+    Barkamol hususiy Universitetiga xush kelibsiz!
+</h1>
+
+<h1>
+    ustozlar ro'yxati:
+</h1>
+    <a href="{% url 'teachers' %}">teachers</a>
+
+
+<h1>
+    Barkamol hususiy Universitetiga xush kelibsiz!
+</h1>
+
+<h1>
+    subjektlar ro'yxati:
+</h1>
+    <a href="{% url 'subjeckt' %}">subjekt</a>
 
 {% endblock %}

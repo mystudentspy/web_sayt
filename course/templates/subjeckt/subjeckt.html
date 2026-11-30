@@ -1,3 +1,4 @@
+
 {% extends 'base.html' %}
 {% block title %}
     subject
@@ -10,7 +11,7 @@
 <ol>
     {% for subject in subjects %}
         <li>
-            <a href="{% url 'detail_subject' subject.pk %}">
+            <a href="{% url 'detail_subjeckt' subjeckt.pk %}">
                 {{ subject.subject }}
             </a>
             {{ subject.student.first_name }}
