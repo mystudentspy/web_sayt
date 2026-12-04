@@ -1,13 +1,32 @@
 {% extends 'base.html' %}
 {% block title %}
-    Home
+    teacher
 {% endblock %}
 
 {% block content %}
 <h1>
-    Yuridika Universitetiga xush kelibsiz!
+    Barcha ustozlar ro'yxati !
 </h1>
 <h1>
     ustozlar ro'yxati:
 </h1>
+<form>
+    <input type="search" name="search" value="{{ search }}">
+    <button>
+        search
+    </button>
+</form>
+<ol>
+    {% for teacher in teachers %}
+        <li>
+            <a href="{% url 'detail_teacher' teacher.pk %}">{{ teacher }}</a>
+        </li>
+{% endfor %}
+</ol>
+
+    <form action="{% url 'create_teacher' %}">
+    <button>
+        new teacher
+    </button>
+</form>
 {% endblock %}

@@ -16,6 +16,9 @@
 <ol>
     {% for student in students %}
         <li>
+            <a href="{% url 'detail_student' student.pk %}">
+                {{ student.first_name }}
+            </a>
             {{ student.first_name }}
             {{ student.last_name }}
             {{ student.age}}
@@ -26,5 +29,11 @@
     </h1>
     {% endfor %}
 </ol>
+
+    <form action="{% url 'create_student' %}">
+    <button>
+        new student
+    </button>
+</form>
 
 {% endblock %}

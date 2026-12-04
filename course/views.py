@@ -1,9 +1,8 @@
-from re import search
-
-from django.shortcuts import render
+from django.db.models import  Q
+from django.shortcuts import render, redirect
 from django.views import View
 from .models import  Student,Teacher,Subject
-from django.db.models import  Q
+from .forms import TeacherForm, StudentForm, SubjectForm
 class HomeView(View):
     def get(self, request):
         return render(
@@ -28,17 +27,32 @@ class StudentView(View):
                 'search': search,
             }
         )
-
 class DetailStudentView(View):
     def get(self, request, pk):
         student = Student.objects.get(pk=pk)
         return render(
             request,
-            'teacher/detail_subject.html',
+            'student/detail_student.html',
             {
-                'subject': student,
+                'student': student,
             }
         )
+
+class CreateStudentView(View):
+    def get(self, request):
+        form = StudentForm()
+        return render(
+            request,
+            'student/create_student.html',
+            {
+                'form': form,
+            }
+        )
+    def post(self, request):
+        form = StudentForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('students')
 
 class TeacherView(View):
     def get(self, request):
@@ -52,7 +66,7 @@ class TeacherView(View):
             teachers = Teacher.objects.all()
         return render(
             request,
-            'student/student.html',
+            'teacher/teacher.html',
             {
                 'teachers': teachers,
                 'search': search,
@@ -65,11 +79,27 @@ class DetailTeacherView(View):
         teacher = Teacher.objects.get(pk=pk)
         return render(
             request,
-            'teacher/detail_subject.html',
+            'teacher/detail_teacher.html',
             {
-                'subject': teacher,
+                'teacher': teacher,
             }
         )
+
+class CreateTeacherView(View):
+    def get(self, request):
+        form = TeacherForm()
+        return render(
+            request,
+            'teacher/create_teacher.html',
+            {
+                'form': form,
+            }
+        )
+    def post(self, request):
+        form = TeacherForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('teachers')
 
 
 class SubjectView(View):
@@ -100,3 +130,19 @@ class DetailSubjectView(View):
                 'subject': subject,
             }
         )
+
+class CreateSubjectView(View):
+    def get(self, request):
+        form = SubjectForm()
+        return render(
+            request,
+            'subject/create_subject.html',
+            {
+                'form': form,
+            }
+        )
+    def post(self, request):
+        form = SubjectForm(request.POST, request.FILES)
+        if form.is_valid():
+            form.save()
+            return redirect('subjects')

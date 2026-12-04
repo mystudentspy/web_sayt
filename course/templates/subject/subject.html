@@ -1,4 +1,3 @@
-
 {% extends 'base.html' %}
 {% block title %}
     subject
@@ -11,7 +10,7 @@
 <ol>
     {% for subject in subjects %}
         <li>
-            <a href="{% url 'detail_subjeckt' subjeckt.pk %}">
+            <a href="{% url 'detail_subject' subject.pk %}">
                 {{ subject.subject }}
             </a>
             {{ subject.student.first_name }}
@@ -20,4 +19,10 @@
         </li>
     {% endfor %}
 </ol>
+
+<form action="{% url 'create_subject' %}">
+    <button>
+        new subject
+    </button>
+    </form>
 {% endblock %}
